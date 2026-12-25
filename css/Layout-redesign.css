@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    HEADER — flat, full-width bar with a hairline divider
    ========================================================= */
 .site-header,
@@ -84,7 +84,7 @@
     margin: 0;
 }
 
-/* ---------- header, mobile: logo + actions on row 1, links on row 2 ---------- */
+/* ---------- header, mobile: one row, links in the hamburger menu ---------- */
 @media (max-width: 780px) {
     .header-inner {
         flex-wrap: wrap;
@@ -133,45 +133,25 @@
         white-space: nowrap;
     }
 
-    /* undo the dropdown-panel version of the nav from site.css */
-    .main-nav {
+    /* hamburger: site.css turns .main-nav into a dropdown panel below 780px */
+    .header-inner {
+        padding-bottom: 12px;
+    }
+
+    .nav-toggle {
         order: 4;
-        flex: 0 0 100%;
-        position: static;
-        inset: auto;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 12px;
-        margin-top: 10px;
-        padding: 0 0 12px;
-        max-height: none;
-        overflow: visible;
-        border: 0;
-        border-radius: 0;
-        background: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: none;
-        transform: none;
-        opacity: 1;
-        pointer-events: auto;
-        transition: none;
-        z-index: auto;
+        display: flex;
+        flex: 0 0 auto;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        gap: 4px;
     }
 
         .main-nav a {
-            width: auto;
-            padding: 6px 0;
-            border: 0;
-            border-radius: 0;
-            font-size: 14px;
-            white-space: nowrap;
+            padding: 11px 12px;
         }
-
-            .main-nav a:hover,
-            .main-nav a.active {
-                background: none;
-            }
 }
 
 @media (max-width: 400px) {
@@ -185,17 +165,6 @@
         gap: 0;
     }
 
-        .header-user-area .btn-header-cta svg {
-            display: none;
-        }
-
-    .main-nav {
-        gap: 8px;
-    }
-
-        .main-nav a {
-            font-size: 13px;
-        }
 }
 
 /* =========================================================
@@ -327,5 +296,46 @@
 @media (max-width: 780px) {
     .theme-toggle.notif-btn {
         margin-inline-start: 0;
+    }
+}
+/* the user button sits on the left edge (RTL), so its menu has to open rightwards */
+@media (max-width: 640px) {
+    .header-user-dropdown {
+        left: 0;
+        right: auto;
+        max-width: calc(100vw - 32px);
+    }
+}
+
+/* very narrow phones: keep the header on one row (notifications are not active yet) */
+@media (max-width: 360px) {
+    .theme-toggle.notif-btn {
+        display: none;
+    }
+}
+
+/* profile: let the tab strip scroll inside itself instead of widening the page */
+.profile-grid > * {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .profile-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header .header-inner {
+        padding-inline: 12px;
+        gap: 8px;
+    }
+
+    .site-header .logo {
+        gap: 6px;
+    }
+
+    .site-header .logo-text {
+        font-size: 13.5px;
     }
 }
