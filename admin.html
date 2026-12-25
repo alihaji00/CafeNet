@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | کافینت آریا</title>
+    
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/Layout-redesign.css" />
+    
+    
+    <link rel="stylesheet" href="css/admin-panel.css" />
+    
+    <link rel="stylesheet" href="css/theme-light.css" />
+    <script>
+        // Apply the saved theme before the DOM renders to prevent a flash (runs on every page).
+        // Default (nothing saved) is dark; prefers-color-scheme is intentionally ignored.
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light') {
+                    document.documentElement.classList.add('light-theme');
+                }
+            } catch(e) {}
+        })();
+    </script>
+</head>
+
+<body class="">
+    <header class="site-header">
+        <!-- ================= SVG SPRITE (icons + placeholders, not visible) ================= -->
+<!-- ================= INDEX PAGE AND _LAYOUT ================= -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5" /><line x1="11" y1="18" x2="13" y2="18" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5" /><polyline points="2 6 12 13 22 6" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" /><polyline points="12 7 12 12 15.5 14" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 2 15 22 11 13 2 9 22 2" /><line x1="22" y1="2" x2="11" y2="13" /></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.4 8.4 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3a8.5 8.5 0 0 1 8.5 8.5z" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-6.716-4.35-9.428-8.06C.686 10.1 1.1 6.6 3.9 5.1 6.2 3.9 8.9 4.6 12 8.1c3.1-3.5 5.8-4.2 8.1-3 2.8 1.5 3.214 5 1.328 7.84C18.716 16.65 12 21 12 21z" /></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z" /><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" /><path d="M7 3c0 .8-.7 1-.7 1.8S7 6 7 6" stroke-width="1.3" /><path d="M11 3c0 .8-.7 1-.7 1.8S11 6 11 6" stroke-width="1.3" /></symbol>
+    <!-- two-tone placeholder (used on light backgrounds / self-contained boxes). Colors come from --ph-tone-a / --ph-tone-b (light theme remaps them); fallbacks keep the dark look unchanged. -->
+    <symbol id="ph-tone" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="10" style="fill:var(--ph-tone-a,#0ea5f9)" />
+        <rect x="12" y="12" width="76" height="76" style="fill:var(--ph-tone-b,#d9edff)" />
+        <circle cx="34" cy="34" r="7" style="fill:var(--ph-tone-a,#0ea5f9)" />
+        <path style="fill:var(--ph-tone-a,#0ea5f9)" d="M12 78 L40 50 L56 64 L76 38 L88 54 L88 88 L12 88 Z" />
+    </symbol>
+    <!-- monochrome placeholder (used on dark backgrounds, colored via currentColor) -->
+    <symbol id="ph-mono" viewBox="0 0 100 100">
+        <rect x="8" y="8" width="84" height="84" rx="10" fill="none" stroke="currentColor" stroke-width="5" />
+        <circle cx="32" cy="32" r="7" fill="currentColor" />
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M10 76 L38 50 L54 64 L74 38 L90 56 L90 90 L10 90 Z" />
+    </symbol>
+
+    <!-- article-page icons -->
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20c1.4-4 4-6 7.5-6s6.1 2 7.5 6" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="2.5" x2="8" y2="6.5" /><line x1="16" y1="2.5" x2="16" y2="6.5" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" /><line x1="12" y1="11" x2="12" y2="16.5" /><line x1="12" y1="7.6" x2="12" y2="7.6" stroke-width="2.6" /></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7.2l3-3a4 4 0 0 0-5.7-5.6l-1.6 1.5" /><path d="M14 10a4 4 0 0 0-5.7-.2l-3 3a4 4 0 0 0 5.7 5.6l1.5-1.5" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><circle cx="3.5" cy="6" r="1.1" fill="currentColor" stroke="none" /><circle cx="3.5" cy="12" r="1.1" fill="currentColor" stroke="none" /><circle cx="3.5" cy="18" r="1.1" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" /><path d="M8.7 12.2l2.1 2.1 4.3-4.3" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6" /></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="12" rx="2" /><path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5" /><line x1="2.5" y1="13" x2="21.5" y2="13" /></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5" /><line x1="3" y1="13" x2="21" y2="13" /><line x1="12" y1="9" x2="12" y2="21" /><path d="M12 9C9.5 9 8 7.5 8 5.8A2.3 2.3 0 0 1 12 4.5" /><path d="M12 9c2.5 0 4-1.5 4-3.2a2.3 2.3 0 0 0-4-1.3" /></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5v5a1.2 1.2 0 0 0 1.2 1.2h1.6l6.7 3.3V5l-6.7 3.3H3.7A1.2 1.2 0 0 0 2.5 9.5z" /><path d="M12 9.7l6-3v10.6l-6-3" /><path d="M6.3 15.7l.9 3.6" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6c0 5-3.5 9-9 10-5.5-1-9-5-9-10V6l9-4z" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></symbol>
+    <symbol id="i-privacy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4" /><path d="M20 20v-7a4 4 0 0 0-4-4H4" /></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></symbol>
+</svg>
+        <div class="container header-inner">
+            <a class="logo" href="index.html">
+                <span class="ph ph-mono logo-icon"><svg><use href="#ph-mono"></use></svg></span>
+                <span class="logo-text">کافینت آریا</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="">خانه</a>
+                <a href="index.html#services">خدمات</a>
+                <a href="index.html#about">درباره ما</a>
+                <a href="index.html#news">اخبار</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم" type="button">
+                <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            
+                <button data-auth="in" hidden class="theme-toggle notif-btn" id="notifBtn" aria-label="اعلان‌ها" title="به زودی" type="button" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+            
+            <div class="header-user-area">
+                
+                    <div data-auth="in" hidden class="header-user-menu" id="headerUserMenu">
+                        <button class="header-user-btn" id="headerUserBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                            <span class="header-user-avatar" data-user="initial">?</span>
+<span class="header-user-name" data-user="first">کاربر</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="header-user-caret"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="header-user-dropdown" id="headerUserDropdown" role="menu">
+                            <a class="header-user-item" href="profile.html" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                                <span>پروفایل من</span>
+                            </a>
+                            
+                                <a class="header-user-item" href="admin.html" role="menuitem">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6c0 5-3.5 9-9 10-5.5-1-9-5-9-10V6l9-4z" /><path d="M9 12l2 2 4-4" /></svg>
+                                    <span>پنل مدیریت</span>
+                                </a>
+                            
+                            <div class="header-user-divider"></div>
+                            <form method="post" data-logout class="header-user-logout-form">
+                                
+                                <button type="submit" class="header-user-item header-user-item--danger" role="menuitem">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+                                    <span>خروج از حساب</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                
+                    <a data-auth="out" class="btn-header-cta btn-header-login" href="login.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg>
+                        <span>ورود / ثبت نام</span>
+                    </a>
+                
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="باز کردن منو">
+
+                <svg class="block" fill="none" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 32px; height: 32px;"><path fill="white" d="M21 18a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm0-7a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm0-7a1 1 0 1 1 0 2H3a1 1 0 0 1 0-2z"></path></svg>
+
+                
+
+            </button>
+
+        </div>
+    </header>
+    
+    <div class="admin-zone" id="adminZone">
+    <canvas class="starfield-canvas" data-count="20" data-colors="#49b9ff,#8fd8ff,#6fc3ff"></canvas>
+
+    
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="ad-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></symbol>
+        <symbol id="ad-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="16" y2="17" /></symbol>
+        <symbol id="ad-comments" viewBox="0 0 24 24"><path d="M21 11.5C21.0034 12.82 20.6951 14.12 20.1 15.3C19.3944 16.7118 18.3097 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1801 20.0035 9.87812 19.6951 8.7 19.1L3 21L4.9 15.3C4.30493 14.1219 3.99656 12.8199 4 11.5C4.00061 9.92176 4.44061 8.37485 5.27072 7.03258C6.10083 5.69031 7.28825 4.6056 8.7 3.90003C9.87812 3.30496 11.1801 2.99659 12.5 3.00003H13C15.0843 3.11502 17.053 3.99479 18.5291 5.47089C20.0052 6.94699 20.885 8.91568 21 11V11.5Z" /></symbol>
+        <symbol id="ad-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol>
+        <symbol id="ad-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></symbol>
+        <symbol id="ad-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+        <symbol id="ad-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></symbol>
+        <symbol id="ad-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></symbol>
+        <symbol id="ad-chev-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></symbol>
+        <symbol id="ad-chev-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" /></symbol>
+        <symbol id="ad-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></symbol>
+        <symbol id="ad-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></symbol>
+        <symbol id="ad-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></symbol>
+        <symbol id="ad-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></symbol>
+        <symbol id="ad-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="ad-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></symbol>
+        <symbol id="ad-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></symbol>
+        <symbol id="ad-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></symbol>
+        <symbol id="ad-upload" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></symbol>
+        <symbol id="ad-list-ul" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6" /><line x1="9" y1="12" x2="20" y2="12" /><line x1="9" y1="18" x2="20" y2="18" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></symbol>
+        <symbol id="ad-list-ol" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6" /><line x1="10" y1="12" x2="21" y2="12" /><line x1="10" y1="18" x2="21" y2="18" /><path d="M4 6h1v4" /><path d="M4 10h2" /><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /></symbol>
+        <symbol id="ad-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></symbol>
+        <symbol id="ad-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol>
+        <symbol id="ad-undo" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></symbol>
+        <symbol id="ad-redo" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10" /></symbol>
+        <symbol id="ad-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L13 21" /><path d="M22 21H7" /></symbol>
+        <symbol id="ad-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" /></symbol>
+        <symbol id="ad-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></symbol>
+        <symbol id="ad-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></symbol>
+        <symbol id="ad-edit" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></symbol>
+        <symbol id="ad-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><line x1="3" y1="11" x2="21" y2="11" /></symbol>
+        <symbol id="ad-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></symbol>
+        <symbol id="ad-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></symbol>
+        <symbol id="ad-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></symbol>
+        <symbol id="ad-shield" viewBox="0 0 24 24"><path d="M12 2l9 4v6c0 5-3.5 9-9 10-5.5-1-9-5-9-10V6l9-4z" /><path d="M9 12l2 2 4-4" /></symbol>
+        <symbol id="ad-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></symbol>
+        <symbol id="ad-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></symbol>
+        <symbol id="ad-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="8" cy="10" r="1" /><circle cx="12" cy="7.5" r="1" /><circle cx="16" cy="10" r="1" /><path d="M12 22a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4" /></symbol>
+        <symbol id="ad-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></symbol>
+        <symbol id="ad-newspaper" viewBox="0 0 24 24"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z" /><path d="M18 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1" /><line x1="8" y1="8" x2="14" y2="8" /><line x1="8" y1="12" x2="14" y2="12" /><line x1="8" y1="16" x2="12" y2="16" /></symbol>
+        <symbol id="ad-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+        <symbol id="ad-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.7 12.3 21 2" /><path d="M17 6l3 3" /><path d="M14 9l2 2" /></symbol>
+        <symbol id="ad-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></symbol>
+        <symbol id="ad-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" /><line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" /><line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" /><line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" /></symbol>
+    </defs>
+</svg>
+
+
+    <div class="admin-shell" id="adminShell">
+        <script>
+            /* tiny pre-paint step: restore the collapsed rail before first paint (no layout jump). Everything else lives in admin-panel.js */
+            try { if (localStorage.getItem('admin.sidebar.collapsed') === '1') document.getElementById('adminShell').classList.add('is-collapsed'); } catch (e) { }
+        </script>
+
+        
+<div class="admin-backdrop" id="adminBackdrop" hidden></div>
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-head">
+        <a class="admin-brand" href="admin.html" data-panel-link="dashboard" data-tip="کافینت آریا" aria-label="کافینت آریا — پنل مدیریت">
+            <span class="ph ph-mono admin-brand-icon" aria-hidden="true"><svg><use href="#ph-mono"></use></svg></span>
+            <span class="admin-brand-text"><strong>کافینت آریا</strong><small>پنل مدیریت</small></span>
+        </a>
+        <button type="button" class="admin-icon-btn admin-collapse-btn" id="adminCollapseBtn" aria-label="جمع کردن منو" aria-pressed="false" data-tip="باز کردن منو">
+            <svg class="admin-ico" aria-hidden="true"><use href="#ad-chev-right"></use></svg>
+        </button>
+        <button type="button" class="admin-icon-btn admin-close-btn" id="adminCloseBtn" aria-label="بستن منو">
+            <svg class="admin-ico" aria-hidden="true"><use href="#ad-x"></use></svg>
+        </button>
+    </div>
+
+    <nav class="admin-nav" id="adminNav" aria-label="منوی پنل مدیریت">
+        <ul class="admin-nav-list">
+            <li class="admin-nav-item">
+                <a class="admin-nav-link" href="?tab=dashboard" data-panel-link="dashboard" data-tip="داشبورد" aria-label="داشبورد">
+                    <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-grid"></use></svg>
+                    <span class="admin-nav-label">داشبورد</span>
+                </a>
+            </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="content">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-content" data-tip="محتوا" aria-label="محتوا">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-file"></use></svg>
+                        <span class="admin-nav-label">محتوا</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-content" role="group" aria-label="محتوا">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=add-post" data-panel-link="add-post" data-tip="افزودن پست" aria-label="افزودن پست">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-plus"></use></svg>
+                                        <span class="admin-sub-label">افزودن پست</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=news" data-panel-link="news" data-tip="مدیریت اخبار" aria-label="مدیریت اخبار">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-newspaper"></use></svg>
+                                        <span class="admin-sub-label">مدیریت اخبار</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=drafts" data-panel-link="drafts" data-tip="پیش‌نویس‌ها" aria-label="پیش‌نویس‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-edit"></use></svg>
+                                        <span class="admin-sub-label">پیش‌نویس‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=categories" data-panel-link="categories" data-tip="دسته‌بندی‌ها" aria-label="دسته‌بندی‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-folder"></use></svg>
+                                        <span class="admin-sub-label">دسته‌بندی‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=tags" data-panel-link="tags" data-tip="برچسب‌ها" aria-label="برچسب‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-tag"></use></svg>
+                                        <span class="admin-sub-label">برچسب‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=media" data-panel-link="media" data-tip="کتابخانه رسانه" aria-label="کتابخانه رسانه">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-image"></use></svg>
+                                        <span class="admin-sub-label">کتابخانه رسانه</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="comments">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-comments" data-tip="دیدگاه‌ها" aria-label="دیدگاه‌ها">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-comments"></use></svg>
+                        <span class="admin-nav-label">دیدگاه‌ها</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-comments" role="group" aria-label="دیدگاه‌ها">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=comments-all" data-panel-link="comments-all" data-tip="همه دیدگاه‌ها" aria-label="همه دیدگاه‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-list-ul"></use></svg>
+                                        <span class="admin-sub-label">همه دیدگاه‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=comments-pending" data-panel-link="comments-pending" data-tip="در انتظار تأیید" aria-label="در انتظار تأیید">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-clock"></use></svg>
+                                        <span class="admin-sub-label">در انتظار تأیید</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=comments-reported" data-panel-link="comments-reported" data-tip="گزارش‌شده‌ها" aria-label="گزارش‌شده‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-flag"></use></svg>
+                                        <span class="admin-sub-label">گزارش‌شده‌ها</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="requests">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-requests" data-tip="درخواست‌ها" aria-label="درخواست‌ها">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-inbox"></use></svg>
+                        <span class="admin-nav-label">درخواست‌ها</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-requests" role="group" aria-label="درخواست‌ها">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=requests-all" data-panel-link="requests-all" data-tip="همه درخواست‌ها" aria-label="همه درخواست‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-list-ol"></use></svg>
+                                        <span class="admin-sub-label">همه درخواست‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=requests-review" data-panel-link="requests-review" data-tip="در حال بررسی" aria-label="در حال بررسی">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-search"></use></svg>
+                                        <span class="admin-sub-label">در حال بررسی</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=requests-done" data-panel-link="requests-done" data-tip="تکمیل‌شده" aria-label="تکمیل‌شده">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-check"></use></svg>
+                                        <span class="admin-sub-label">تکمیل‌شده</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="homepage">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-homepage" data-tip="صفحه اصلی" aria-label="صفحه اصلی">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-home"></use></svg>
+                        <span class="admin-nav-label">صفحه اصلی</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-homepage" role="group" aria-label="صفحه اصلی">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=home-services" data-panel-link="home-services" data-tip="مدیریت خدمات" aria-label="مدیریت خدمات">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-printer"></use></svg>
+                                        <span class="admin-sub-label">مدیریت خدمات</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=home-whyus" data-panel-link="home-whyus" data-tip="کارت‌های «چرا آریا»" aria-label="کارت‌های «چرا آریا»">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-shield"></use></svg>
+                                        <span class="admin-sub-label">کارت‌های «چرا آریا»</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="users">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-users" data-tip="کاربران" aria-label="کاربران">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-users"></use></svg>
+                        <span class="admin-nav-label">کاربران</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-users" role="group" aria-label="کاربران">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=users-all" data-panel-link="users-all" data-tip="همه کاربران" aria-label="همه کاربران">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-user"></use></svg>
+                                        <span class="admin-sub-label">همه کاربران</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=users-roles" data-panel-link="users-roles" data-tip="نقش‌ها و دسترسی‌ها" aria-label="نقش‌ها و دسترسی‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-key"></use></svg>
+                                        <span class="admin-sub-label">نقش‌ها و دسترسی‌ها</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="reports">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-reports" data-tip="گزارش‌ها" aria-label="گزارش‌ها">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-chart"></use></svg>
+                        <span class="admin-nav-label">گزارش‌ها</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-reports" role="group" aria-label="گزارش‌ها">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=reports-visits" data-panel-link="reports-visits" data-tip="آمار بازدید" aria-label="آمار بازدید">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-eye"></use></svg>
+                                        <span class="admin-sub-label">آمار بازدید</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=reports-activity" data-panel-link="reports-activity" data-tip="گزارش فعالیت‌ها" aria-label="گزارش فعالیت‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-activity"></use></svg>
+                                        <span class="admin-sub-label">گزارش فعالیت‌ها</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                <li class="admin-nav-item admin-nav-group" data-group="settings">
+                    <button type="button" class="admin-nav-link admin-nav-toggle" aria-expanded="false" aria-controls="adminSub-settings" data-tip="تنظیمات" aria-label="تنظیمات">
+                        <svg class="admin-ico admin-nav-icon" aria-hidden="true"><use href="#ad-gear"></use></svg>
+                        <span class="admin-nav-label">تنظیمات</span>
+                        <svg class="admin-ico admin-nav-chevron" aria-hidden="true"><use href="#ad-chev-down"></use></svg>
+                    </button>
+                    <div class="admin-sub" id="adminSub-settings" role="group" aria-label="تنظیمات">
+                        <ul class="admin-sub-list">
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-general" data-panel-link="settings-general" data-tip="تنظیمات عمومی" aria-label="تنظیمات عمومی">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-sliders"></use></svg>
+                                        <span class="admin-sub-label">تنظیمات عمومی</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-comments" data-panel-link="settings-comments" data-tip="تنظیمات نظرات" aria-label="تنظیمات نظرات">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-comments"></use></svg>
+                                        <span class="admin-sub-label">تنظیمات نظرات</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-appearance" data-panel-link="settings-appearance" data-tip="ظاهر سایت" aria-label="ظاهر سایت">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-palette"></use></svg>
+                                        <span class="admin-sub-label">ظاهر سایت</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-notifications" data-panel-link="settings-notifications" data-tip="اعلان‌ها" aria-label="اعلان‌ها">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-bell"></use></svg>
+                                        <span class="admin-sub-label">اعلان‌ها</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-security" data-panel-link="settings-security" data-tip="امنیت" aria-label="امنیت">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-shield"></use></svg>
+                                        <span class="admin-sub-label">امنیت</span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="admin-sub-link" href="?tab=settings-backup" data-panel-link="settings-backup" data-tip="پشتیبان‌گیری" aria-label="پشتیبان‌گیری">
+                                        <svg class="admin-ico admin-sub-icon" aria-hidden="true"><use href="#ad-database"></use></svg>
+                                        <span class="admin-sub-label">پشتیبان‌گیری</span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+        </ul>
+    </nav>
+
+    <div class="admin-sidebar-foot">
+        <div class="admin-user" role="group" aria-label="کاربر نمایشی — مدیر" data-tip="کاربر نمایشی — مدیر">
+            <span class="admin-user-avatar" aria-hidden="true">ک</span>
+            <span class="admin-user-meta"><strong>کاربر نمایشی</strong><small>مدیر</small></span>
+        </div>
+        
+        <form id="adminLogoutForm" method="post" data-logout class="admin-logout-form">
+            
+            <button type="button" class="admin-foot-link admin-foot-link--danger" data-action="logout" aria-haspopup="dialog" data-tip="خروج از حساب" aria-label="خروج از حساب">
+                <svg class="admin-ico" aria-hidden="true"><use href="#ad-logout"></use></svg>
+                <span class="admin-nav-label">خروج از حساب</span>
+            </button>
+        </form>
+    </div>
+</aside>
+
+
+        <div class="admin-main" id="adminMain">
+            <!-- Top bar -->
+            <div class="admin-topbar">
+                <button type="button" class="admin-icon-btn admin-menu-btn" id="adminMenuBtn" aria-label="باز کردن منو" aria-controls="adminSidebar" aria-expanded="false">
+                    <svg class="admin-ico" aria-hidden="true"><use href="#ad-menu"></use></svg>
+                </button>
+                <nav class="admin-breadcrumb" aria-label="مسیر صفحه">
+                    <ol>
+                        <li>پنل مدیریت</li>
+                        <li id="crumbGroup" hidden></li>
+                        <li id="crumbPage" aria-current="page">داشبورد</li>
+                    </ol>
+                </nav>
+                <div class="admin-topbar-tools">
+                    <div class="admin-search admin-topbar-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" id="adminGlobalSearch" placeholder="جستجو در پنل..." aria-label="جستجو در پنل مدیریت">
+                    </div>
+                    <button type="button" class="admin-icon-btn admin-bell" id="adminBell" aria-label="اعلان‌ها">
+                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-bell"></use></svg>
+                        <span class="admin-bell-dot" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page header (compact) -->
+            <section class="admin-hero">
+                <div class="admin-hero-inner">
+                    <div>
+                        <p class="eyebrow on-dark">پنل مدیریت</p>
+                        <h1 class="admin-hero-title">کافینت آریا — کنترل مرکزی</h1>
+                        <p class="admin-hero-sub">از اینجا می‌توانید اخبار، دیدگاه‌ها و سایر بخش‌های سایت را مدیریت کنید.</p>
+                    </div>
+                    <div class="admin-hero-stats">
+                        <div class="admin-hero-stat">
+                            <span class="admin-hero-stat-num" data-count="0">۰</span>
+                            <span class="admin-hero-stat-label">خبر فعال</span>
+                        </div>
+                        <div class="admin-hero-stat">
+                            <span class="admin-hero-stat-num" data-count="0">۰</span>
+                            <span class="admin-hero-stat-label">دیدگاه</span>
+                        </div>
+                        <div class="admin-hero-stat">
+                            <span class="admin-hero-stat-num" data-count="0">۰</span>
+                            <span class="admin-hero-stat-label">کاربر</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panels: one section.admin-panel[data-panel] per menu item -->
+            <div class="admin-body" id="adminBody">
+                
+<section class="admin-panel is-active" data-panel="dashboard" aria-label="داشبورد">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">نمای کلی</h2>
+            <p class="admin-panel-desc">خلاصه‌ای از وضعیت سایت. اعداد و فعالیت‌های این صفحه نمونه‌اند.</p>
+        </div>
+        <span class="admin-tag admin-tag--sample">داده نمونه</span>
+    </header>
+
+    <div class="admin-stat-grid">
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-file"></use></svg></span>
+            <div><p class="admin-stat-value">۲۴</p><p class="admin-stat-label">خبر منتشرشده</p></div>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-comments"></use></svg></span>
+            <div><p class="admin-stat-value">۷</p><p class="admin-stat-label">دیدگاه در انتظار تأیید</p></div>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-inbox"></use></svg></span>
+            <div><p class="admin-stat-value">۱۲</p><p class="admin-stat-label">درخواست جدید</p></div>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-chart"></use></svg></span>
+            <div><p class="admin-stat-value">۳٬۴۸۰</p><p class="admin-stat-label">بازدید این هفته</p></div>
+        </article>
+    </div>
+
+    <div class="admin-overview-grid">
+        <section class="admin-card glass-strong" aria-labelledby="quickTitle">
+            <h3 id="quickTitle">اقدام‌های سریع</h3>
+            <div class="admin-quick">
+                <a class="admin-quick-btn admin-quick-btn--main" href="?tab=add-post" data-panel-link="add-post">
+                    <span class="admin-quick-ico"><svg class="admin-ico" aria-hidden="true"><use href="#ad-plus"></use></svg></span>
+                    <span><strong>افزودن پست</strong><small>نوشتن یک خبر جدید</small></span>
+                </a>
+                <a class="admin-quick-btn" href="?tab=comments-pending" data-panel-link="comments-pending">
+                    <span class="admin-quick-ico"><svg class="admin-ico" aria-hidden="true"><use href="#ad-comments"></use></svg></span>
+                    <span><strong>بررسی دیدگاه‌ها</strong><small>دیدگاه‌های در انتظار</small></span>
+                </a>
+                <a class="admin-quick-btn" href="?tab=requests-all" data-panel-link="requests-all">
+                    <span class="admin-quick-ico"><svg class="admin-ico" aria-hidden="true"><use href="#ad-inbox"></use></svg></span>
+                    <span><strong>درخواست‌ها</strong><small>مشاهده درخواست‌های مشتریان</small></span>
+                </a>
+                <a class="admin-quick-btn" href="?tab=media" data-panel-link="media">
+                    <span class="admin-quick-ico"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></span>
+                    <span><strong>کتابخانه رسانه</strong><small>تصاویر و فایل‌ها</small></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="admin-card glass-strong" aria-labelledby="recentTitle">
+            <h3 id="recentTitle">فعالیت‌های اخیر</h3>
+            <ul class="admin-feed">
+                <li><span class="admin-feed-dot"></span><div><p>یک دیدگاه جدید روی «نمونه خبر اول» ثبت شد</p><small>۱۰ دقیقه پیش</small></div></li>
+                <li><span class="admin-feed-dot"></span><div><p>درخواست «ثبت‌نام آزمون» دریافت شد</p><small>۱ ساعت پیش</small></div></li>
+                <li><span class="admin-feed-dot"></span><div><p>پیش‌نویس «نمونه خبر دوم» ذخیره شد</p><small>دیروز</small></div></li>
+                <li><span class="admin-feed-dot"></span><div><p>کاربر جدیدی ثبت‌نام کرد</p><small>دیروز</small></div></li>
+            </ul>
+        </section>
+    </div>
+</section>
+
+                
+<section class="admin-panel" data-panel="add-post" aria-label="افزودن پست">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">افزودن پست</h2>
+            <p class="admin-panel-desc">یک خبر جدید بنویسید و پیش‌نمایش کارت آن را همزمان ببینید.</p>
+        </div>
+        <span class="admin-tag admin-tag--sample">فقط رابط کاربری</span>
+    </header>
+
+    <div class="admin-editor-wrap">
+        <form id="postForm" method="post" data-backend="pending" enctype="multipart/form-data" novalidate>
+            <!--
+              BACKEND BINDING NOTES. Field names = News model properties:
+              Title (text) | Category (select) | Summary (textarea) | Content (hidden: sanitized HTML from the editor)
+              PictureUrl (file input: jpg/png/webp, max 2 MB) | Author (text) | ReleaseDate (text, Jalali "yyyy/MM/dd", Latin digits)
+              deadline (text, optional, same format) | DocumentsJson (hidden: JSON array of strings)
+              ConditionsJson (hidden: JSON array of strings) | IsNew (checkbox, value "true")
+              The form never submits: admin-panel.js cancels the submit event. When the backend exists, remove
+              data-backend="pending" and that handler. Note: _NewsCard expects ReleaseDate as 8 digits (yyyyMMdd), so strip the slashes on save.
+            -->
+
+            <div class="admin-ed-bar" role="region" aria-label="عملیات پست">
+                <p class="admin-ed-status" id="edStatus" aria-live="polite">پیش‌نویس تغییری ندارد</p>
+                <div class="admin-ed-actions">
+                    <button type="button" class="btn btn-ghost admin-btn-sm" id="btnSaveDraft">
+                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-database"></use></svg>
+                        <span>ذخیره پیش‌نویس</span>
+                    </button>
+                    <button type="button" class="btn btn-ghost admin-btn-sm" id="btnPreview">
+                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-eye"></use></svg>
+                        <span>پیش‌نمایش</span>
+                    </button>
+                    <button type="submit" class="btn btn-solid admin-btn-sm" id="btnPublish">
+                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-send"></use></svg>
+                        <span>انتشار</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-ed-banner" id="draftBanner" hidden>
+                <svg class="admin-ico" aria-hidden="true"><use href="#ad-database"></use></svg>
+                <p>پیش‌نویس ذخیره‌شده در این مرورگر بازیابی شد. <span class="admin-ed-banner-note">تصویر شاخص ذخیره نمی‌شود و باید دوباره انتخاب شود.</span></p>
+                <button type="button" class="admin-link-btn" id="btnDiscardDraft">حذف پیش‌نویس</button>
+            </div>
+
+            <div class="admin-editor">
+                <div class="admin-ed-main">
+                    <section class="admin-card glass-strong" aria-labelledby="edInfoTitle">
+                        <h3 id="edInfoTitle">اطلاعات اصلی</h3>
+
+                        <div class="admin-field" data-field="Title">
+                            <label for="f-Title">عنوان <span class="admin-req" aria-hidden="true">*</span></label>
+                            <input id="f-Title" name="Title" type="text" class="profile-input" maxlength="120" required autocomplete="off"
+                                   placeholder="مثلاً: ثبت نام آزمون سراسری آغاز شد" aria-describedby="e-Title">
+                            <p class="admin-field-error" id="e-Title" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="admin-field" data-field="Category">
+                            <label for="f-Category">دسته‌بندی <span class="admin-req" aria-hidden="true">*</span></label>
+                            <select id="f-Category" name="Category" class="profile-input admin-select" required aria-describedby="e-Category">
+                                <option value="">انتخاب دسته‌بندی...</option>
+                                <option value="ثبت نام">ثبت نام</option>
+                                <option value="خدمات دانشجویی">خدمات دانشجویی</option>
+                                <option value="پرداخت قبوض">پرداخت قبوض</option>
+                                <option value="اطلاعیه">اطلاعیه</option>
+                                <option value="آموزش">آموزش</option>
+                                <option value="__new__">+ افزودن دسته جدید</option>
+                            </select>
+                            <div class="admin-inline-add" id="catAdd" hidden>
+                                <input type="text" id="catNewInput" class="profile-input" maxlength="40" placeholder="نام دسته جدید" aria-label="نام دسته جدید" autocomplete="off">
+                                <button type="button" class="btn btn-ghost admin-btn-sm" id="catAddOk">افزودن</button>
+                                <button type="button" class="btn btn-ghost admin-btn-sm" id="catAddCancel">انصراف</button>
+                            </div>
+                            <p class="admin-field-error" id="e-Category" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="admin-field" data-field="Summary">
+                            <div class="admin-label-row">
+                                <label for="f-Summary">خلاصه <span class="admin-req" aria-hidden="true">*</span></label>
+                                <span class="admin-counter" id="summaryCounter" aria-hidden="true">۰ / ۲۰۰</span>
+                            </div>
+                            <textarea id="f-Summary" name="Summary" class="profile-input profile-textarea" rows="3" maxlength="200" required
+                                      placeholder="یک یا دو جمله کوتاه که روی کارت خبر نمایش داده می‌شود..." aria-describedby="e-Summary"></textarea>
+                            <p class="admin-field-error" id="e-Summary" aria-live="polite" hidden></p>
+                        </div>
+                    </section>
+
+                    <section class="admin-card glass-strong" aria-labelledby="edContentTitle">
+                        <h3 id="edContentTitle">محتوا</h3>
+                        <div class="admin-field" data-field="Content">
+                            <span class="admin-sr-only" id="l-Content">متن کامل خبر</span>
+                            <div class="admin-rte" id="rte">
+                                <div class="admin-rte-bar" role="toolbar" aria-label="ابزار قالب‌بندی متن" aria-controls="rteArea">
+                                    <button type="button" class="admin-rte-btn" data-cmd="h2" aria-label="تیتر بزرگ" title="تیتر بزرگ"><span class="admin-rte-glyph" dir="ltr">H2</span></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="h3" aria-label="تیتر کوچک" title="تیتر کوچک"><span class="admin-rte-glyph" dir="ltr">H3</span></button>
+                                    <span class="admin-rte-sep" role="separator"></span>
+                                    <button type="button" class="admin-rte-btn" data-cmd="bold" aria-label="پررنگ" title="پررنگ (Ctrl+B)"><span class="admin-rte-glyph admin-rte-glyph--b">B</span></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="italic" aria-label="کج" title="کج (Ctrl+I)"><span class="admin-rte-glyph admin-rte-glyph--i">I</span></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="underline" aria-label="زیرخط" title="زیرخط (Ctrl+U)"><span class="admin-rte-glyph admin-rte-glyph--u">U</span></button>
+                                    <span class="admin-rte-sep" role="separator"></span>
+                                    <button type="button" class="admin-rte-btn" data-cmd="ul" aria-label="فهرست نقطه‌ای" title="فهرست نقطه‌ای"><svg class="admin-ico" aria-hidden="true"><use href="#ad-list-ul"></use></svg></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="ol" aria-label="فهرست شماره‌دار" title="فهرست شماره‌دار"><svg class="admin-ico" aria-hidden="true"><use href="#ad-list-ol"></use></svg></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="quote" aria-label="نقل قول" title="نقل قول"><svg class="admin-ico" aria-hidden="true"><use href="#ad-quote"></use></svg></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="link" aria-label="افزودن پیوند" title="افزودن پیوند"><svg class="admin-ico" aria-hidden="true"><use href="#ad-link"></use></svg></button>
+                                    <span class="admin-rte-sep" role="separator"></span>
+                                    <button type="button" class="admin-rte-btn" data-cmd="undo" aria-label="واگرد" title="واگرد (Ctrl+Z)"><svg class="admin-ico" aria-hidden="true"><use href="#ad-undo"></use></svg></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="redo" aria-label="ازنو" title="ازنو (Ctrl+Y)"><svg class="admin-ico" aria-hidden="true"><use href="#ad-redo"></use></svg></button>
+                                    <button type="button" class="admin-rte-btn" data-cmd="clear" aria-label="پاک کردن قالب‌بندی" title="پاک کردن قالب‌بندی"><svg class="admin-ico" aria-hidden="true"><use href="#ad-eraser"></use></svg></button>
+                                </div>
+                                <div class="admin-rte-link" id="rteLinkBar" hidden>
+                                    <input type="text" id="rteLinkInput" class="profile-input" dir="ltr" inputmode="url" placeholder="https://example.com" aria-label="نشانی پیوند" autocomplete="off">
+                                    <button type="button" class="btn btn-ghost admin-btn-sm" id="rteLinkOk">اعمال</button>
+                                    <button type="button" class="btn btn-ghost admin-btn-sm" id="rteLinkRemove">حذف پیوند</button>
+                                    <button type="button" class="btn btn-ghost admin-btn-sm" id="rteLinkCancel">بستن</button>
+                                </div>
+                                <div class="admin-rte-area is-empty" id="rteArea" contenteditable="true" role="textbox" aria-multiline="true"
+                                     aria-labelledby="l-Content" aria-describedby="e-Content" dir="rtl" spellcheck="true"
+                                     data-placeholder="متن کامل خبر را اینجا بنویسید..."></div>
+                            </div>
+                            <input type="hidden" name="Content" id="f-Content" value="">
+                            <p class="admin-field-error" id="e-Content" aria-live="polite" hidden></p>
+                        </div>
+                    </section>
+
+                    <section class="admin-card glass-strong" aria-labelledby="edListsTitle">
+                        <h3 id="edListsTitle">مدارک و شرایط</h3>
+                        <div class="admin-ed-lists">
+                            <div class="admin-field admin-dyn" data-list="DocumentsJson" data-item-label="مدرک">
+                                <div class="admin-label-row">
+                                    <span class="admin-label" id="l-docs">مدارک مورد نیاز</span>
+                                    <button type="button" class="admin-link-btn" data-add>
+                                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-plus"></use></svg><span>افزودن مدرک</span>
+                                    </button>
+                                </div>
+                                <div class="admin-dyn-rows" role="list" aria-labelledby="l-docs"></div>
+                                <p class="admin-dyn-empty" hidden>هنوز مدرکی اضافه نشده است.</p>
+                                <input type="hidden" name="DocumentsJson" value="[]">
+                            </div>
+                            <div class="admin-field admin-dyn" data-list="ConditionsJson" data-item-label="شرط">
+                                <div class="admin-label-row">
+                                    <span class="admin-label" id="l-conds">شرایط</span>
+                                    <button type="button" class="admin-link-btn" data-add>
+                                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-plus"></use></svg><span>افزودن شرط</span>
+                                    </button>
+                                </div>
+                                <div class="admin-dyn-rows" role="list" aria-labelledby="l-conds"></div>
+                                <p class="admin-dyn-empty" hidden>هنوز شرطی اضافه نشده است.</p>
+                                <input type="hidden" name="ConditionsJson" value="[]">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="admin-ed-aside" aria-label="تنظیمات و پیش‌نمایش">
+                    <section class="admin-card glass-strong admin-preview" aria-labelledby="edPreviewTitle">
+                        <h3 id="edPreviewTitle">پیش‌نمایش کارت</h3>
+                        <div class="admin-preview-card" aria-hidden="true">
+                            
+                            <article class="news-card">
+                                <div class="news-card-media">
+                                    <span class="badge badge-date" id="pvDate">1405/08/01</span>
+                                    <span class="badge badge-new" id="pvNew" hidden>جدید</span>
+                                    <span class="ph-mono-wrap" id="pvIcon"><svg class="ph-mono"><use href="#ph-mono"></use></svg></span>
+                                    <img class="admin-preview-img" id="pvImg" alt="" hidden>
+                                </div>
+                                <div class="news-card-body">
+                                    <h3 class="news-card-title" id="pvTitle">عنوان خبر اینجا نمایش داده می‌شود</h3>
+                                    <p class="news-card-excerpt" id="pvSummary">خلاصه خبر اینجا نمایش داده می‌شود.</p>
+                                    <a class="read-more" href="#" tabindex="-1">
+                                        <span>بیشتر بخوانید</span>
+                                        <svg class="icon-sm"><use href="#i-chevron-left"></use></svg>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="admin-card glass-strong" aria-labelledby="edPubTitle">
+                        <h3 id="edPubTitle">اطلاعات انتشار</h3>
+
+                        <div class="admin-field" data-field="Author">
+                            <label for="f-Author">نویسنده <span class="admin-req" aria-hidden="true">*</span></label>
+                            <input id="f-Author" name="Author" type="text" class="profile-input" value="کافینت آریا" maxlength="60" required autocomplete="off" aria-describedby="e-Author">
+                            <p class="admin-field-error" id="e-Author" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="admin-field" data-field="ReleaseDate">
+                            <label for="f-ReleaseDate">تاریخ انتشار <span class="admin-req" aria-hidden="true">*</span></label>
+                            <input id="f-ReleaseDate" name="ReleaseDate" type="text" class="profile-input" dir="ltr" inputmode="numeric" maxlength="10" placeholder="1405/08/01" required autocomplete="off" aria-describedby="h-ReleaseDate e-ReleaseDate">
+                            <p class="admin-field-hint" id="h-ReleaseDate">تاریخ شمسی به‌صورت سال/ماه/روز</p>
+                            <p class="admin-field-error" id="e-ReleaseDate" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="admin-field" data-field="deadline">
+                            <label for="f-deadline">مهلت (اختیاری)</label>
+                            <input id="f-deadline" name="deadline" type="text" class="profile-input" dir="ltr" inputmode="numeric" maxlength="10" placeholder="1405/09/01" autocomplete="off" aria-describedby="e-deadline">
+                            <p class="admin-field-error" id="e-deadline" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="profile-pref admin-pref">
+                            <div>
+                                <p class="profile-pref-name" id="l-IsNew">نشان «جدید»</p>
+                                <p class="profile-pref-desc">روی کارت خبر نشان «جدید» نمایش داده شود.</p>
+                            </div>
+                            <label class="profile-switch">
+                                <input type="checkbox" name="IsNew" value="true" aria-labelledby="l-IsNew"><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="admin-card glass-strong" aria-labelledby="edCoverTitle">
+                        <h3 id="edCoverTitle">تصویر شاخص</h3>
+                        <div class="admin-field" data-field="PictureUrl">
+                            <label class="admin-drop" id="coverDrop" for="f-PictureUrl">
+                                <input id="f-PictureUrl" name="PictureUrl" type="file" class="admin-sr-only" accept="image/jpeg,image/png,image/webp" aria-describedby="h-PictureUrl e-PictureUrl">
+                                <span class="admin-drop-ico"><svg class="admin-ico" aria-hidden="true"><use href="#ad-upload"></use></svg></span>
+                                <span class="admin-drop-title">تصویر را اینجا رها کنید یا انتخاب کنید</span>
+                                <span class="admin-drop-sub" id="h-PictureUrl">jpg، png یا webp — حداکثر ۲ مگابایت</span>
+                            </label>
+                            <div class="admin-cover" id="coverBox" hidden>
+                                <img id="coverImg" alt="پیش‌نمایش تصویر شاخص">
+                                <div class="admin-cover-meta">
+                                    <span id="coverName" dir="ltr"></span>
+                                    <button type="button" class="admin-link-btn admin-link-btn--danger" id="coverRemove">
+                                        <svg class="admin-ico" aria-hidden="true"><use href="#ad-trash"></use></svg><span>حذف تصویر</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="admin-field-error" id="e-PictureUrl" aria-live="polite" hidden></p>
+                        </div>
+                    </section>
+
+                </aside>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Full post preview (UI only) -->
+<div class="admin-modal" id="postPreviewModal" hidden>
+    <div class="admin-modal-backdrop" data-close-modal></div>
+    <div class="admin-modal-card admin-modal-card--wide glass-strong" role="dialog" aria-modal="true" aria-labelledby="postPreviewTitle">
+        <button type="button" class="admin-modal-close" data-close-modal aria-label="بستن">
+            <svg class="admin-ico" aria-hidden="true"><use href="#ad-x"></use></svg>
+        </button>
+        <p class="admin-modal-sub" id="postPreviewNote">این پیش‌نمایش فقط در مرورگر شما ساخته می‌شود.</p>
+        <article class="admin-article" id="postPreviewBody"></article>
+        <h3 id="postPreviewTitle" class="admin-sr-only">پیش‌نمایش پست</h3>
+    </div>
+</div>
+
+                
+<section class="admin-panel" data-panel="news" aria-label="مدیریت اخبار">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">مدیریت اخبار</h2>
+            <p class="admin-panel-desc">فهرست خبرهای سایت. ردیف‌ها نمونه‌اند و بعد از اتصال بک‌اند از پایگاه داده خوانده می‌شوند.</p>
+        </div>
+    <span class="admin-tag admin-tag--sample">داده نمونه</span>
+    </header>
+        <div class="admin-toolbar">
+            <div class="admin-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="search" placeholder="جستجوی خبر...">
+            </div>
+            <button class="btn btn-solid" data-action="new-news">
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                <span>افزودن خبر جدید</span>
+            </button>
+        </div>
+
+        <div class="admin-list" id="adminNewsList">
+            <!-- Sample news items (UI placeholders) -->
+            <article class="admin-row">
+                <div class="admin-row-thumb">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="2.5" x2="8" y2="6.5" /><line x1="16" y1="2.5" x2="16" y2="6.5" /></svg>
+                </div>
+                <div class="admin-row-body">
+                    <h4>نمونه خبر اول</h4>
+                    <p>این یک نمونه پیش‌نمایش خبر است که بعداً از بک‌اند بارگذاری می‌شود.</p>
+                    <div class="admin-row-meta">
+                        <span class="admin-tag admin-tag--ok">فعال</span>
+                        <span>۱۴۰۴/۰۶/۱۲</span>
+                        <span>۱۲ دیدگاه</span>
+                    </div>
+                </div>
+                <div class="admin-row-actions">
+                    <button class="admin-row-btn" title="ویرایش" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                    </button>
+                    <button class="admin-row-btn admin-row-btn--danger" title="حذف" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" /></svg>
+                    </button>
+                </div>
+            </article>
+
+            <article class="admin-row">
+                <div class="admin-row-thumb">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="2.5" x2="8" y2="6.5" /><line x1="16" y1="2.5" x2="16" y2="6.5" /></svg>
+                </div>
+                <div class="admin-row-body">
+                    <h4>نمونه خبر دوم</h4>
+                    <p>پیش‌نمایش دومین خبر — بعد از اتصال به بک‌اند، لیست واقعی نمایش داده می‌شود.</p>
+                    <div class="admin-row-meta">
+                        <span class="admin-tag admin-tag--warn">پیش‌نویس</span>
+                        <span>۱۴۰۴/۰۶/۰۸</span>
+                        <span>۰ دیدگاه</span>
+                    </div>
+                </div>
+                <div class="admin-row-actions">
+                    <button class="admin-row-btn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                    </button>
+                    <button class="admin-row-btn admin-row-btn--danger" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" /></svg>
+                    </button>
+                </div>
+            </article>
+        </div>
+
+        <div class="admin-empty" id="adminNewsEmpty" hidden>
+            <div class="admin-empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><line x1="3" y1="11" x2="21" y2="11" /></svg>
+            </div>
+            <h3>هنوز خبری اضافه نشده</h3>
+            <p>با کلیک روی «افزودن خبر جدید» اولین خبر خود را بسازید.</p>
+        </div>
+
+        <p class="profile-hint profile-hint--block admin-hint-block">
+            بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.
+        </p>
+</section>
+
+                
+<section class="admin-panel" data-panel="comments-all" aria-label="همه دیدگاه‌ها">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">همه دیدگاه‌ها</h2>
+            <p class="admin-panel-desc">دیدگاه‌های کاربران روی خبرها. ردیف‌ها نمونه‌اند.</p>
+        </div>
+    <span class="admin-tag admin-tag--sample">داده نمونه</span>
+    </header>
+        <div class="admin-toolbar">
+            <div class="admin-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="search" placeholder="جستجو در دیدگاه‌ها...">
+            </div>
+            <div class="admin-filter-group">
+                <button class="is-active" type="button">همه</button>
+                <button type="button">در انتظار</button>
+                <button type="button">تأیید شده</button>
+                <button type="button">رد شده</button>
+            </div>
+        </div>
+
+        <div class="admin-list">
+            <article class="admin-row">
+                <div class="admin-row-thumb admin-row-thumb--avatar">ع</div>
+                <div class="admin-row-body">
+                    <h4>علی محمدی</h4>
+                    <p>این یک نمونه دیدگاه است که از بک‌اند بارگذاری خواهد شد.</p>
+                    <div class="admin-row-meta">
+                        <span class="admin-tag admin-tag--ok">تأیید شده</span>
+                        <span>روی: نمونه خبر اول</span>
+                        <span>۱۴۰۴/۰۶/۱۲</span>
+                    </div>
+                </div>
+                <div class="admin-row-actions">
+                    <button class="admin-row-btn" title="پاسخ" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4" /><path d="M20 20v-7a4 4 0 0 0-4-4H4" /></svg>
+                    </button>
+                    <button class="admin-row-btn admin-row-btn--danger" title="حذف" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6" /></svg>
+                    </button>
+                </div>
+            </article>
+        </div>
+</section>
+
+                
+<section class="admin-panel" data-panel="users-all" aria-label="همه کاربران">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">همه کاربران</h2>
+            <p class="admin-panel-desc">حساب‌های ثبت‌شده در سایت. ردیف‌ها نمونه‌اند.</p>
+        </div>
+    <span class="admin-tag admin-tag--sample">داده نمونه</span>
+    </header>
+        <div class="admin-toolbar">
+            <div class="admin-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="search" placeholder="جستجوی کاربر...">
+            </div>
+            <button class="btn btn-ghost" disabled>
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                <span>افزودن کاربر (به‌زودی)</span>
+            </button>
+        </div>
+
+        <div class="admin-list">
+            <article class="admin-row">
+                <div class="admin-row-thumb admin-row-thumb--avatar">پ</div>
+                <div class="admin-row-body">
+                    <h4>پشتیبانی کافینت آریا</h4>
+                    <p dir="ltr">ariacafeenet@gmail.com</p>
+                    <div class="admin-row-meta">
+                        <span class="admin-tag admin-tag--admin">مدیر</span>
+                        <span dir="ltr">۰۹۹۲۳۳۶۵۳۷۳</span>
+                    </div>
+                </div>
+                <div class="admin-row-actions">
+                    <button class="admin-row-btn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                    </button>
+                </div>
+            </article>
+        </div>
+</section>
+
+                
+<section class="admin-panel" data-panel="settings-general" aria-label="تنظیمات عمومی">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">تنظیمات عمومی</h2>
+            <p class="admin-panel-desc">نام، شعار و اطلاعات تماس سایت.</p>
+        </div>
+    </header>
+    <div class="admin-cards admin-cards--single">
+        <div class="admin-card glass-strong admin-card--wide">
+            <h3>تنظیمات عمومی سایت</h3>
+            <div class="admin-form-row">
+                <label>نام سایت</label>
+                <input type="text" class="profile-input" value="کافینت آریا">
+            </div>
+            <div class="admin-form-row">
+                <label>شعار</label>
+                <input type="text" class="profile-input" value="همیشه یک قدم جلوتر از شما">
+            </div>
+            <div class="admin-form-row">
+                <label>ایمیل پشتیبانی</label>
+                <input type="email" class="profile-input" dir="ltr" value="ariacafeenet@gmail.com">
+            </div>
+            <div class="admin-form-row">
+                <label>توضیحات سایت (SEO)</label>
+                <textarea class="profile-input profile-textarea" rows="3">ارائه انواع خدمات اینترنتی، ثبت نام، پرداخت قبوض و خدمات دانشجویی در بهبهان.</textarea>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="admin-panel" data-panel="settings-comments" aria-label="تنظیمات نظرات">
+    <header class="admin-panel-head">
+        <div>
+            <h2 class="admin-panel-title">تنظیمات نظرات</h2>
+            <p class="admin-panel-desc">قوانین ثبت و نمایش دیدگاه‌ها.</p>
+        </div>
+    </header>
+    <div class="admin-cards admin-cards--single">
+        <div class="admin-card glass-strong admin-card--wide">
+            <h3>تنظیمات نظرات</h3>
+            <div class="profile-pref">
+                <div>
+                    <p class="profile-pref-name">نیاز به تأیید مدیر</p>
+                    <p class="profile-pref-desc">دیدگاه‌ها قبل از نمایش عمومی توسط مدیر تأیید شوند.</p>
+                </div>
+                <label class="profile-switch"><input type="checkbox"><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label>
+            </div>
+            <div class="profile-pref">
+                <div>
+                    <p class="profile-pref-name">فقط کاربران لاگین کرده</p>
+                    <p class="profile-pref-desc">فقط کاربران وارد شده بتوانند دیدگاه بگذارند.</p>
+                </div>
+                <label class="profile-switch"><input type="checkbox" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label>
+            </div>
+            <div class="profile-pref">
+                <div>
+                    <p class="profile-pref-name">سیستم لایک</p>
+                    <p class="profile-pref-desc">امکان لایک کردن دیدگاه‌ها.</p>
+                </div>
+                <label class="profile-switch"><input type="checkbox" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label>
+            </div>
+        </div>
+    </div>
+</section>
+
+                
+    <section class="admin-panel" data-panel="drafts" aria-label="پیش‌نویس‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">پیش‌نویس‌ها</h2>
+                <p class="admin-panel-desc">خبرهایی که هنوز منتشر نشده‌اند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی پیش‌نویس..." aria-label="جستجوی پیش‌نویس...">
+                    </div>
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>پیش‌نویس جدید (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></div><div class="admin-row-body"><h4>پیش‌نویس: ثبت‌نام آزمون سراسری</h4><p>متن خبر هنوز کامل نشده است.</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">پیش‌نویس</span><span>آخرین ویرایش: دیروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></div><div class="admin-row-body"><h4>پیش‌نویس: تغییر ساعت کاری</h4><p>فقط عنوان و خلاصه نوشته شده است.</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">پیش‌نویس</span><span>آخرین ویرایش: ۳ روز پیش</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="categories" aria-label="دسته‌بندی‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">دسته‌بندی‌ها</h2>
+                <p class="admin-panel-desc">دسته‌بندی‌های خبرها.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی دسته‌بندی..." aria-label="جستجوی دسته‌بندی...">
+                    </div>
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>افزودن دسته (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-folder"></use></svg></div><div class="admin-row-body"><h4>ثبت نام</h4><p>خبرهای مربوط به ثبت‌نام و آزمون‌ها</p><div class="admin-row-meta"><span>۸ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-folder"></use></svg></div><div class="admin-row-body"><h4>خدمات دانشجویی</h4><p>اطلاعیه‌ها و مهلت‌های دانشجویی</p><div class="admin-row-meta"><span>۶ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-folder"></use></svg></div><div class="admin-row-body"><h4>پرداخت قبوض</h4><p>راهنمای پرداخت قبوض</p><div class="admin-row-meta"><span>۳ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-folder"></use></svg></div><div class="admin-row-body"><h4>اطلاعیه</h4><p>اطلاعیه‌های عمومی کافینت</p><div class="admin-row-meta"><span>۷ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="tags" aria-label="برچسب‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">برچسب‌ها</h2>
+                <p class="admin-panel-desc">برچسب‌های قابل استفاده در خبرها.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی برچسب..." aria-label="جستجوی برچسب...">
+                    </div>
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>افزودن برچسب (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-tag"></use></svg></div><div class="admin-row-body"><h4>آزمون</h4><div class="admin-row-meta"><span>۵ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-tag"></use></svg></div><div class="admin-row-body"><h4>دانشگاه</h4><div class="admin-row-meta"><span>۴ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-tag"></use></svg></div><div class="admin-row-body"><h4>مهلت ثبت‌نام</h4><div class="admin-row-meta"><span>۳ خبر</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="media" aria-label="کتابخانه رسانه">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">کتابخانه رسانه</h2>
+                <p class="admin-panel-desc">تصاویر و فایل‌هایی که در خبرها استفاده می‌شوند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>بارگذاری فایل (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-media-grid"><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">cover-01.webp</strong><small>۱۲۰ کیلوبایت</small></figcaption></figure><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">cover-02.webp</strong><small>۹۵ کیلوبایت</small></figcaption></figure><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">banner.png</strong><small>۲۴۰ کیلوبایت</small></figcaption></figure><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">cover-03.jpg</strong><small>۱۸۰ کیلوبایت</small></figcaption></figure><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">poster.webp</strong><small>۶۵ کیلوبایت</small></figcaption></figure><figure class="admin-media-tile"><div class="admin-media-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-image"></use></svg></div><figcaption><strong dir="ltr">cover-04.webp</strong><small>۱۱۰ کیلوبایت</small></figcaption></figure></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="comments-pending" aria-label="دیدگاه‌های در انتظار تأیید">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">دیدگاه‌های در انتظار تأیید</h2>
+                <p class="admin-panel-desc">دیدگاه‌هایی که منتظر بررسی مدیر هستند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجو در دیدگاه‌ها..." aria-label="جستجو در دیدگاه‌ها...">
+                    </div>
+                
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb">س</div><div class="admin-row-body"><h4>سارا احمدی</h4><p>آیا برای ثبت‌نام باید اصل مدارک را همراه داشت؟</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">در انتظار</span><span>روی: نمونه خبر دوم</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb">ر</div><div class="admin-row-body"><h4>رضا کریمی</h4><p>ممنون از اطلاع‌رسانی، خیلی مفید بود.</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">در انتظار</span><span>روی: نمونه خبر اول</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="comments-reported" aria-label="دیدگاه‌های گزارش‌شده">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">دیدگاه‌های گزارش‌شده</h2>
+                <p class="admin-panel-desc">دیدگاه‌هایی که کاربران گزارش کرده‌اند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-empty"><div class="admin-empty-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-flag"></use></svg></div><h3>گزارشی ثبت نشده</h3><p>وقتی کاربران دیدگاهی را گزارش کنند، اینجا نمایش داده می‌شود.</p></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="requests-all" aria-label="همه درخواست‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">همه درخواست‌ها</h2>
+                <p class="admin-panel-desc">درخواست‌هایی که مشتریان از بخش «ثبت درخواست» ارسال کرده‌اند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی درخواست..." aria-label="جستجوی درخواست...">
+                    </div>
+                
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-inbox"></use></svg></div><div class="admin-row-body"><h4>ثبت‌نام آزمون سراسری</h4><p>درخواست جدید از طرف علی محمدی</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">جدید</span><span>امروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-inbox"></use></svg></div><div class="admin-row-body"><h4>پرینت و صحافی پایان‌نامه</h4><p>۱۲۰ صفحه، رنگی</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">در حال بررسی</span><span>دیروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-inbox"></use></svg></div><div class="admin-row-body"><h4>پرداخت قبض</h4><p>قبض آب و برق</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">تکمیل‌شده</span><span>۳ روز پیش</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="requests-review" aria-label="درخواست‌های در حال بررسی">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">درخواست‌های در حال بررسی</h2>
+                <p class="admin-panel-desc">درخواست‌هایی که در حال پیگیری هستند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی درخواست..." aria-label="جستجوی درخواست...">
+                    </div>
+                
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-clock"></use></svg></div><div class="admin-row-body"><h4>پرینت و صحافی پایان‌نامه</h4><p>۱۲۰ صفحه، رنگی</p><div class="admin-row-meta"><span class="admin-tag admin-tag--warn">در حال بررسی</span><span>دیروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="requests-done" aria-label="درخواست‌های تکمیل‌شده">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">درخواست‌های تکمیل‌شده</h2>
+                <p class="admin-panel-desc">درخواست‌هایی که انجام شده‌اند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی درخواست..." aria-label="جستجوی درخواست...">
+                    </div>
+                
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-check"></use></svg></div><div class="admin-row-body"><h4>پرداخت قبض</h4><p>قبض آب و برق</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">تکمیل‌شده</span><span>۳ روز پیش</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="home-services" aria-label="مدیریت خدمات">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">مدیریت خدمات</h2>
+                <p class="admin-panel-desc">کارت‌های خدماتی که در صفحه اصلی نمایش داده می‌شوند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی خدمت..." aria-label="جستجوی خدمت...">
+                    </div>
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>افزودن خدمت (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-printer"></use></svg></div><div class="admin-row-body"><h4>چاپ و تکثیر</h4><p>پرینت، اسکن و صحافی</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">فعال</span><span>ترتیب نمایش: ۱</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-printer"></use></svg></div><div class="admin-row-body"><h4>ثبت‌نام و خدمات اداری</h4><p>ثبت‌نام آزمون‌ها و سامانه‌ها</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">فعال</span><span>ترتیب نمایش: ۲</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-printer"></use></svg></div><div class="admin-row-body"><h4>پرداخت قبوض</h4><p>پرداخت قبوض و شارژ</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">فعال</span><span>ترتیب نمایش: ۳</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="home-whyus" aria-label="کارت‌های «چرا آریا»">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">کارت‌های «چرا آریا»</h2>
+                <p class="admin-panel-desc">کارت‌های ویژگی در بخش «چرا آریا» صفحه اصلی.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجوی کارت..." aria-label="جستجوی کارت...">
+                    </div>
+                
+                
+                    <button class="btn btn-ghost" type="button" disabled>
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                        <span>افزودن کارت (به‌زودی)</span>
+                    </button>
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-shield"></use></svg></div><div class="admin-row-body"><h4>سرعت در انجام کار</h4><p>کارها در کوتاه‌ترین زمان انجام می‌شود.</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">فعال</span><span>ترتیب نمایش: ۱</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-shield"></use></svg></div><div class="admin-row-body"><h4>اعتماد و امانتداری</h4><p>اطلاعات مشتریان محفوظ می‌ماند.</p><div class="admin-row-meta"><span class="admin-tag admin-tag--ok">فعال</span><span>ترتیب نمایش: ۲</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="users-roles" aria-label="نقش‌ها و دسترسی‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">نقش‌ها و دسترسی‌ها</h2>
+                <p class="admin-panel-desc">سطح دسترسی هر نقش در پنل مدیریت.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-table-wrap" tabindex="0" role="region" aria-label="نقش‌ها و دسترسی‌ها"><table class="admin-table"><thead><tr><th scope="col">نقش</th><th scope="col">اخبار</th><th scope="col">دیدگاه‌ها</th><th scope="col">کاربران</th></tr></thead><tbody><tr><th scope="row">مدیر</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">ناظر</th><td>✓</td><td>✓</td><td>—</td></tr><tr><th scope="row">کاربر عادی</th><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="reports-visits" aria-label="آمار بازدید">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">آمار بازدید</h2>
+                <p class="admin-panel-desc">بازدید روزانه سایت در هفته گذشته.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-card glass-strong"><div class="admin-bars" role="img" aria-label="نمودار نمونه بازدید روزانه"><div class="admin-bar"><span class="admin-bar-val">۳۲۰</span><span class="admin-bar-fill" style="--h:40%"></span><span class="admin-bar-label">شنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۴۵۰</span><span class="admin-bar-fill" style="--h:56%"></span><span class="admin-bar-label">یکشنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۵۱۰</span><span class="admin-bar-fill" style="--h:64%"></span><span class="admin-bar-label">دوشنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۴۱۰</span><span class="admin-bar-fill" style="--h:52%"></span><span class="admin-bar-label">سه‌شنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۶۲۰</span><span class="admin-bar-fill" style="--h:78%"></span><span class="admin-bar-label">چهارشنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۷۴۰</span><span class="admin-bar-fill" style="--h:92%"></span><span class="admin-bar-label">پنجشنبه</span></div><div class="admin-bar"><span class="admin-bar-val">۴۳۰</span><span class="admin-bar-fill" style="--h:54%"></span><span class="admin-bar-label">جمعه</span></div></div></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="reports-activity" aria-label="گزارش فعالیت‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">گزارش فعالیت‌ها</h2>
+                <p class="admin-panel-desc">رویدادهای اخیر پنل مدیریت.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        
+            <div class="admin-toolbar">
+                
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        <input type="search" placeholder="جستجو در فعالیت‌ها..." aria-label="جستجو در فعالیت‌ها...">
+                    </div>
+                
+                
+            </div>
+        <div class="admin-list"><article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-clock"></use></svg></div><div class="admin-row-body"><h4>ورود به پنل مدیریت</h4><p>ورود موفق</p><div class="admin-row-meta"><span>امروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-clock"></use></svg></div><div class="admin-row-body"><h4>ویرایش پیش‌نویس</h4><p>«نمونه خبر دوم»</p><div class="admin-row-meta"><span>دیروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+<article class="admin-row"><div class="admin-row-thumb"><svg class="admin-ico" aria-hidden="true"><use href="#ad-clock"></use></svg></div><div class="admin-row-body"><h4>تأیید دیدگاه</h4><p>روی «نمونه خبر اول»</p><div class="admin-row-meta"><span>دیروز</span></div></div><div class="admin-row-actions"><button class="admin-row-btn" type="button" title="ویرایش (به‌زودی)" aria-label="ویرایش" disabled><svg class="admin-ico" aria-hidden="true"><use href="#ad-edit"></use></svg></button></div></article>
+</div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="settings-appearance" aria-label="ظاهر سایت">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">ظاهر سایت</h2>
+                <p class="admin-panel-desc">گزینه‌های نمایش سایت.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-cards admin-cards--single"><div class="admin-card glass-strong admin-card--wide"><div class="profile-pref"><div><p class="profile-pref-name">نمایش بخش اخبار در صفحه اصلی</p><p class="profile-pref-desc">آخرین خبرها در صفحه اصلی نمایش داده شوند.</p></div><label class="profile-switch"><input type="checkbox" aria-label="نمایش بخش اخبار در صفحه اصلی" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">نمایش ستاره‌های متحرک</p><p class="profile-pref-desc">انیمیشن پس‌زمینه در صفحه‌ها.</p></div><label class="profile-switch"><input type="checkbox" aria-label="نمایش ستاره‌های متحرک" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">نمایش نشان «جدید» روی خبرهای تازه</p></div><label class="profile-switch"><input type="checkbox" aria-label="نمایش نشان «جدید» روی خبرهای تازه" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div></div></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="settings-notifications" aria-label="اعلان‌ها">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">اعلان‌ها</h2>
+                <p class="admin-panel-desc">اعلان‌هایی که مدیر دریافت می‌کند.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-cards admin-cards--single"><div class="admin-card glass-strong admin-card--wide"><div class="profile-pref"><div><p class="profile-pref-name">اعلان دیدگاه جدید</p><p class="profile-pref-desc">با ثبت هر دیدگاه اعلان بگیرید.</p></div><label class="profile-switch"><input type="checkbox" aria-label="اعلان دیدگاه جدید" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">اعلان درخواست جدید</p><p class="profile-pref-desc">با ثبت هر درخواست اعلان بگیرید.</p></div><label class="profile-switch"><input type="checkbox" aria-label="اعلان درخواست جدید" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">خلاصه هفتگی ایمیلی</p></div><label class="profile-switch"><input type="checkbox" aria-label="خلاصه هفتگی ایمیلی"><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div></div></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="settings-security" aria-label="امنیت">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">امنیت</h2>
+                <p class="admin-panel-desc">تنظیمات امنیتی حساب‌ها.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-cards admin-cards--single"><div class="admin-card glass-strong admin-card--wide"><div class="profile-pref"><div><p class="profile-pref-name">ورود دومرحله‌ای مدیران</p><p class="profile-pref-desc">برای ورود مدیر، تأیید دوم هم لازم باشد.</p></div><label class="profile-switch"><input type="checkbox" aria-label="ورود دومرحله‌ای مدیران"><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">خروج خودکار پس از عدم فعالیت</p></div><label class="profile-switch"><input type="checkbox" aria-label="خروج خودکار پس از عدم فعالیت" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div><div class="profile-pref"><div><p class="profile-pref-name">ثبت سابقه ورودها</p></div><label class="profile-switch"><input type="checkbox" aria-label="ثبت سابقه ورودها" checked><span class="profile-switch-track"><span class="profile-switch-thumb"></span></span></label></div></div></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+    <section class="admin-panel" data-panel="settings-backup" aria-label="پشتیبان‌گیری">
+        <header class="admin-panel-head">
+            <div>
+                <h2 class="admin-panel-title">پشتیبان‌گیری</h2>
+                <p class="admin-panel-desc">تهیه و بازیابی نسخه پشتیبان.</p>
+            </div>
+            <span class="admin-tag admin-tag--sample">داده نمونه</span>
+        </header>
+
+        <div class="admin-empty"><div class="admin-empty-icon"><svg class="admin-ico" aria-hidden="true"><use href="#ad-database"></use></svg></div><h3>هنوز نسخه پشتیبانی وجود ندارد</h3><p>این بخش بعد از اتصال بک‌اند فعال می‌شود.</p><button class="btn btn-ghost admin-empty-btn" type="button" disabled><span>تهیه نسخه پشتیبان (به‌زودی)</span></button></div><p class="profile-hint profile-hint--block admin-hint-block">بک‌اند این بخش بعداً اضافه می‌شود. در حال حاضر فقط رابط کاربری آماده است.</p>
+    </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add / Edit news modal (UI only) -->
+<div class="admin-modal" id="newsModal" hidden>
+    <div class="admin-modal-backdrop" data-close-modal></div>
+    <div class="admin-modal-card glass-strong" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+        <button type="button" class="admin-modal-close" data-close-modal aria-label="بستن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <h3 id="newsModalTitle">خبر جدید</h3>
+        <p class="admin-modal-sub">اطلاعات خبر را وارد کنید. این فرم فقط ظاهر است و بک‌اند بعداً اضافه می‌شود.</p>
+
+        <form class="admin-modal-form" novalidate>
+            <div class="admin-form-row admin-form-row--col">
+                <label>عنوان خبر</label>
+                <input type="text" class="profile-input" placeholder="مثلاً: ثبت نام آزمون سراسری">
+            </div>
+            <div class="admin-form-row admin-form-row--col">
+                <label>دسته‌بندی</label>
+                <input type="text" class="profile-input" placeholder="مثلاً: ثبت نام">
+            </div>
+            <div class="admin-form-row admin-form-row--col">
+                <label>چکیده</label>
+                <textarea class="profile-input profile-textarea" rows="2" placeholder="یک یا دو جمله کوتاه..."></textarea>
+            </div>
+            <div class="admin-form-row admin-form-row--col">
+                <label>متن کامل</label>
+                <textarea class="profile-input profile-textarea" rows="6" placeholder="متن خبر..."></textarea>
+            </div>
+            <div class="admin-form-grid">
+                <div class="admin-form-row admin-form-row--col">
+                    <label>تاریخ انتشار</label>
+                    <input type="text" class="profile-input" placeholder="۱۴۰۴/۰۶/۱۲">
+                </div>
+                <div class="admin-form-row admin-form-row--col">
+                    <label>مهلت ثبت‌نام</label>
+                    <input type="text" class="profile-input" placeholder="۱۴۰۴/۰۷/۰۱">
+                </div>
+            </div>
+            <div class="admin-form-row admin-form-row--col">
+                <label>مدارک (هر مورد در یک خط)</label>
+                <textarea class="profile-input profile-textarea" rows="3" placeholder="کارت ملی&#10;شناسنامه&#10;مدرک تحصیلی"></textarea>
+            </div>
+            <div class="admin-form-row admin-form-row--col">
+                <label>شرایط (هر مورد در یک خط)</label>
+                <textarea class="profile-input profile-textarea" rows="3" placeholder="تابعیت ایران&#10;عدم منع قانونی"></textarea>
+            </div>
+
+            <div class="admin-modal-actions">
+                <button type="button" class="btn btn-ghost" data-close-modal>انصراف</button>
+                <button type="button" class="btn btn-solid" disabled>
+                    <span>ذخیره (به‌زودی)</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Logout confirmation (UI only). Built on the page's .admin-modal pattern (backdrop, card, close button).
+     The "خروج" button submits the real logout form in _AdminSidebar (id="adminLogoutForm": same POST + anti-forgery token). -->
+<div class="admin-modal admin-modal--confirm" id="logoutModal" hidden>
+    <div class="admin-modal-backdrop" data-close-modal></div>
+    <div class="admin-modal-card admin-modal-card--confirm glass-strong" role="alertdialog" aria-modal="true" aria-labelledby="logoutModalTitle" aria-describedby="logoutModalText">
+        <button type="button" class="admin-modal-close" data-close-modal aria-label="بستن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <span class="admin-confirm-ico" aria-hidden="true"><svg class="admin-ico"><use href="#ad-logout"></use></svg></span>
+        <h3 id="logoutModalTitle">خروج از حساب</h3>
+        <p class="admin-modal-sub" id="logoutModalText">آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟</p>
+        <div class="admin-modal-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal data-autofocus>انصراف</button>
+            <button type="submit" form="adminLogoutForm" class="btn btn-danger">خروج</button>
+        </div>
+    </div>
+</div>
+
+
+    <div class="admin-toasts" id="adminToasts" aria-live="polite" aria-atomic="false"></div>
+    <div class="admin-tip" id="adminTip" role="tooltip" hidden></div>
+</div>
+
+
+
+
+    <script>
+        // mobile nav toggle
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        if (navToggle && mainNav) {
+          navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+          mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+        }
+
+        // header user dropdown
+        (function () {
+            const wrap = document.getElementById('headerUserMenu');
+            const btn = document.getElementById('headerUserBtn');
+            const drop = document.getElementById('headerUserDropdown');
+            if (!wrap || !btn || !drop) return;
+
+            const open = () => { wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); };
+            const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+            const toggle = () => wrap.classList.contains('is-open') ? close() : open();
+
+            btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+            document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+        })();
+    </script>
+
+
+    <script src="js/lib/bootstrap.bundle.min.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/starfield.js"></script>
+    <script src="js/admin-panel.js"></script>
+</body>
+</html>
