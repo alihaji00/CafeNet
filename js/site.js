@@ -27,7 +27,10 @@
         var reduceMotion = window.matchMedia &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (typeof document.startViewTransition !== 'function' || reduceMotion) {
+        // On phones and tablets the wave animation made the page jump sideways, so switch instantly there.
+        var isSmall = window.matchMedia && window.matchMedia('(max-width: 780px), (pointer: coarse)').matches;
+
+        if (typeof document.startViewTransition !== 'function' || reduceMotion || isSmall) {
             setTheme(goingLight);
             return;
         }

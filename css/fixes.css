@@ -1,0 +1,97 @@
+/* اصلاحات ظاهری نسخه استاتیک. آخرین فایل CSS است. */
+
+/* لوگو */
+.brand-logo { display: inline-block; flex: 0 0 auto; width: 44px; height: 44px; padding: 0 !important; background: none !important; border: 0 !important; }
+.brand-logo img { display: block; width: 100%; height: 100%; }
+.footer-brand .brand-heading .brand-logo { width: 40px; height: 40px; }
+.auth-brand .brand-logo { width: 52px; height: 52px; }
+.admin-brand .brand-logo { width: 36px; height: 36px; }
+@media (max-width: 780px) { .site-header .logo .brand-logo { width: 40px; height: 40px; } }
+
+/* تصویر خبرها */
+.news-card-media .ph-mono-wrap { width: 104px; height: 104px; }
+.news-art { width: 72%; height: 72%; object-fit: contain; display: block; margin: auto; }
+.related-icon .news-art { width: 80%; height: 80%; }
+
+/* آیکون خدمات و «چرا آریا» */
+.ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-page .service-card .ph { width: 84px; height: 84px; padding: 10px; border-radius: 22px; }
+.home-page .feature-item .ph { width: 56px; height: 56px; padding: 6px; }
+@media (min-width: 1031px) { .home-page .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ورود و ثبت نام: گزینه‌های غیرفعال حذف، و در موبایل فرم اول دیده شود */
+.auth-row-between { display: none; }
+@media (max-width: 860px) { .auth-visual { display: none !important; } }
+
+/* دیدگاه‌ها */
+.qa-login-hint { margin-bottom: 18px; }
+html.light-theme .qa-answer { background: #fff1c9; }
+
+@media (max-width: 640px) {
+    /* سرتیتر اخبار در موبایل */
+    .News-Container .full-section { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+    .News-Container .more-news { padding: 0; }
+    .News-Container .more-news a { margin: 0; }
+    .home-page .hero { padding-bottom: 24px; min-height: 0; }
+    .home-page #news { padding-top: 40px; }
+}
+
+@media (max-width: 900px) {
+    /* تب‌های پروفایل: همه دیده شوند */
+    .profile-sidebar .profile-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+    .profile-sidebar .profile-nav-item { justify-content: flex-start; width: 100%; }
+    .profile-sidebar .profile-role-badge { padding: 8px; }
+}
+
+@media (max-width: 560px) {
+    /* آمار بالای پنل مدیریت در یک ردیف */
+    .admin-zone .admin-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    .admin-zone .admin-hero-stat { min-width: 0; }
+}
+
+body .news-card-media .ph-mono-wrap { width: 112px; height: 112px; }
+body .news-card-media .news-art { width: 76px; height: 76px; }
+
+/* صفحه هیچ‌وقت نباید افقی جابه‌جا شود */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* منوی کاربر در موبایل: همیشه داخل صفحه، چسبیده به لبه چپ زیر هدر */
+@media (max-width: 780px) {
+    .site-header .header-user-menu { position: static; }
+    .site-header .header-inner { position: relative; }
+    .site-header .header-user-dropdown {
+        top: 100%;
+        left: 12px !important;
+        right: auto !important;
+        width: 230px;
+        min-width: 0;
+        max-width: calc(100% - 24px);
+    }
+}
+
+/* هدر موبایل: همبرگر راست، لوگو و نام وسط، بقیه چپ */
+@media (max-width: 780px) {
+    .site-header .header-inner { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; column-gap: 6px; padding: 12px 14px; }
+    .site-header .nav-toggle { grid-column: 1; grid-row: 1; justify-self: start; order: 0; width: 36px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: flex-start; background: none; border: 0; box-shadow: none; color: #fff; }
+    html.light-theme .site-header .nav-toggle { background: none; border: 0; color: var(--lt-ink); }
+    .site-header .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 6px; white-space: nowrap; }
+    .site-header .logo .brand-logo { width: 34px; height: 34px; }
+    .site-header .theme-toggle { grid-column: 2; grid-row: 1; margin: 0; width: 38px; height: 38px; }
+    .site-header .header-user-area { grid-column: 4; grid-row: 1; margin: 0; min-height: 40px; display: flex; align-items: center; }
+    .site-header .theme-toggle.notif-btn { grid-column: 3; }
+}
+
+/* روی گوشی جا برای اعلان‌ها (که هنوز فعال نیست) نیست */
+@media (max-width: 480px) {
+    .site-header .theme-toggle.notif-btn { display: none; }
+}
+
+@media (max-width: 360px) {
+    .site-header .header-inner { padding-inline: 10px; column-gap: 4px; }
+    .site-header .logo { gap: 4px; }
+    .site-header .logo .brand-logo { width: 28px; height: 28px; }
+    .site-header .logo-text { font-size: 12.5px; }
+    .site-header .theme-toggle { width: 34px; height: 34px; }
+    .site-header .nav-toggle { width: 28px; }
+}

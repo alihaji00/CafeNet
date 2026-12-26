@@ -83,11 +83,14 @@ window.ariaComment = function (c, esc) {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function $(id) { return document.getElementById(id); }
 
+  var art = { "اطلاعیه": "speaker", "ثبت نام": "write", "خدمات دانشجویی": "student", "پرداخت قبوض": "wallet" };
+  function img(n) { return '<img class="news-art" alt="" src="' + esc(n.image || "images/" + (art[n.category] || "browsing") + ".webp") + '">'; }
+
   function card(n) {
     return '<article class="news-card"><div class="news-card-media">' +
       '<span class="badge badge-date">' + esc(n.date) + '</span>' +
       (n.isNew ? '<span class="badge badge-new">جدید</span>' : '') +
-      '<span class="ph-mono-wrap"><svg class="ph-mono"><use href="#ph-mono"></use></svg></span></div>' +
+      '<span class="ph-mono-wrap">' + img(n) + '</span></div>' +
       '<div class="news-card-body"><h3 class="news-card-title">' + esc(n.title) + '</h3>' +
       '<p class="news-card-excerpt">' + esc(n.summary) + '</p>' +
       '<a href="news.html?id=' + n.id + '" class="read-more"><span>بیشتر بخوانید</span>' +
@@ -113,7 +116,7 @@ window.ariaComment = function (c, esc) {
   var others = news.filter(function (n) { return n.id !== item.id; });
   $("relatedList").innerHTML = others.map(function (n, i) {
     return '<a href="news.html?id=' + n.id + '" class="related-item"' + (i >= 4 ? " hidden" : "") + '>' +
-      '<span class="related-icon"><svg><use href="#ph-mono"></use></svg></span><span class="related-body">' +
+      '<span class="related-icon">' + img(n) + '</span><span class="related-body">' +
       '<span class="related-badge">' + esc(n.category) + '</span><h5>' + esc(n.title) + '</h5>' +
       '<span class="related-date"><svg><use href="#i-calendar"></use></svg>' + esc(n.date) + '</span></span></a>';
   }).join("");
