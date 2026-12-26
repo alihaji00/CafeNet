@@ -133,3 +133,32 @@
         });
     });
 })();
+
+// Mobile header: keep every button at its normal size; if the row is too narrow, hide only the site name.
+(function () {
+    var header = document.querySelector('.site-header');
+    var row = header && header.querySelector('.header-inner');
+    if (!row) return;
+
+    function fit() {
+        header.classList.remove('no-logo-text');
+        if (window.innerWidth > 780) return;
+        var cs = getComputedStyle(row);
+        var gap = parseFloat(cs.columnGap) || 0;
+        var need = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        var count = 0;
+        Array.prototype.forEach.call(row.children, function (el) {
+            var s = getComputedStyle(el);
+            if (s.display === 'none' || s.position === 'absolute' || s.position === 'fixed') return;
+            need += el.getBoundingClientRect().width;
+            count++;
+        });
+        need += gap * (count - 1) + 16; // a little breathing room around the logo
+        if (need > row.clientWidth) header.classList.add('no-logo-text');
+    }
+
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
