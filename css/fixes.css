@@ -1,13 +1,5 @@
 /* اصلاحات ظاهری نسخه استاتیک. آخرین فایل CSS است. */
 
-/* لوگو */
-.brand-logo { display: inline-block; flex: 0 0 auto; width: 44px; height: 44px; padding: 0 !important; background: none !important; border: 0 !important; }
-.brand-logo img { display: block; width: 100%; height: 100%; }
-.footer-brand .brand-heading .brand-logo { width: 40px; height: 40px; }
-.auth-brand .brand-logo { width: 52px; height: 52px; }
-.admin-brand .brand-logo { width: 36px; height: 36px; }
-@media (max-width: 780px) { .site-header .logo .brand-logo { width: 40px; height: 40px; } }
-
 /* تصویر خبرها */
 .news-card-media .ph-mono-wrap { width: 104px; height: 104px; }
 .news-art { width: 72%; height: 72%; object-fit: contain; display: block; margin: auto; }
@@ -70,28 +62,37 @@ html, body { max-width: 100%; overflow-x: hidden; }
     }
 }
 
-/* هدر موبایل: همبرگر راست، لوگو و نام وسط، بقیه چپ */
+/* هدر موبایل: همبرگر راست، لوگو و نام وسط فضای خالی، بقیه چپ */
 @media (max-width: 780px) {
-    .site-header .header-inner { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; column-gap: 6px; padding: 12px 14px; }
-    .site-header .nav-toggle { grid-column: 1; grid-row: 1; justify-self: start; order: 0; width: 36px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: flex-start; background: none; border: 0; box-shadow: none; color: #fff; }
+    .site-header .header-inner { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 12px 14px; }
+    .site-header .nav-toggle { order: 1; flex: 0 0 auto; width: 34px; height: 40px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: flex-start; background: none; border: 0; box-shadow: none; color: #fff; }
     html.light-theme .site-header .nav-toggle { background: none; border: 0; color: var(--lt-ink); }
-    .site-header .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 6px; white-space: nowrap; }
-    .site-header .logo .brand-logo { width: 34px; height: 34px; }
-    .site-header .theme-toggle { grid-column: 2; grid-row: 1; margin: 0; width: 38px; height: 38px; }
-    .site-header .header-user-area { grid-column: 4; grid-row: 1; margin: 0; min-height: 40px; display: flex; align-items: center; }
-    .site-header .theme-toggle.notif-btn { grid-column: 3; }
+    /* margin-inline: auto = وسط فضای بین همبرگر و دکمه‌ها */
+    .site-header .logo { order: 2; flex: 0 0 auto; margin-inline: auto; gap: 8px; white-space: nowrap; }
+    .site-header .theme-toggle { order: 3; flex: 0 0 auto; margin: 0; width: 38px; height: 38px; }
+    .site-header .theme-toggle.notif-btn { order: 4; }
+    .site-header .header-user-area { order: 5; flex: 0 0 auto; margin: 0; display: flex; align-items: center; }
 }
 
-/* روی گوشی جا برای اعلان‌ها (که هنوز فعال نیست) نیست */
-@media (max-width: 480px) {
-    .site-header .theme-toggle.notif-btn { display: none; }
-}
-
-@media (max-width: 360px) {
-    .site-header .header-inner { padding-inline: 10px; column-gap: 4px; }
-    .site-header .logo { gap: 4px; }
-    .site-header .logo .brand-logo { width: 28px; height: 28px; }
-    .site-header .logo-text { font-size: 12.5px; }
+@media (max-width: 400px) {
+    .site-header .header-inner { padding-inline: 10px; gap: 4px; }
+    .site-header .logo { gap: 5px; }
+    .site-header .logo .logo-icon { width: 32px; height: 32px; min-width: 32px; padding: 6px; border-radius: 10px; }
+    .site-header .logo-text { font-size: 13.5px; }
     .site-header .theme-toggle { width: 34px; height: 34px; }
     .site-header .nav-toggle { width: 28px; }
+}
+
+@media (max-width: 350px) {
+    .site-header .header-inner { padding-inline: 8px; gap: 3px; }
+    .site-header .logo { gap: 4px; }
+    .site-header .logo .logo-icon { width: 26px; height: 26px; min-width: 26px; padding: 4px; border-radius: 8px; }
+    .site-header .logo-text { font-size: 12px; }
+    .site-header .theme-toggle { width: 32px; height: 32px; }
+    .site-header .nav-toggle { width: 26px; }
+}
+
+/* زنگوله در همه اندازه‌ها دیده شود (قانون قبلی در Layout-redesign.css آن را روی گوشی باریک مخفی می‌کرد) */
+@media (max-width: 360px) {
+    .site-header .header-inner .theme-toggle.notif-btn[data-auth="in"]:not([hidden]) { display: inline-flex; }
 }
