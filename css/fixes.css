@@ -81,3 +81,15 @@ html, body { max-width: 100%; overflow-x: hidden; }
     .site-header .header-inner .theme-toggle.notif-btn:not([hidden]) { display: inline-flex; }
     .site-header.no-logo-text .logo-text { display: none; }
 }
+
+/* نوار سیاه پایین صفحه هنگام اسکرول در موبایل:
+   وقتی نوار آدرس کروم جمع می‌شود صفحه بلندتر می‌شود، پس لایه‌ی پس‌زمینه باید از پایین صفحه هم بیرون بزند */
+body::before,
+body::after {
+    bottom: auto;
+    height: calc(100vh + 200px);
+    height: calc(100lvh + 200px);
+}
+@media (max-width: 780px), (pointer: coarse) {
+    body::before { animation: none; }
+}
