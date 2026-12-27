@@ -102,12 +102,12 @@ html.theme-switching *::before,
 html.theme-switching *::after { transition: none !important; }
 
 /* دکمه پروفایل و دکمه ورود: همان استایل دکمه‌های تم و زنگوله (کلاس theme-toggle)، داخلش عکس یا آیکون */
-.site-header .user-toggle { padding: 0; text-decoration: none; font-family: inherit; }
+.site-header .user-toggle { overflow: hidden; padding: 0; text-decoration: none; font-family: inherit; }
 .site-header .user-toggle > svg { width: 20px; height: 20px; }
 .site-header .user-toggle .header-user-avatar {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
     background: none;
     box-shadow: none;
     color: inherit;
