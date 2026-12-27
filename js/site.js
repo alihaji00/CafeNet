@@ -27,10 +27,7 @@
         var reduceMotion = window.matchMedia &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // On phones and tablets the wave animation made the page jump sideways, so switch instantly there.
-        var isSmall = window.matchMedia && window.matchMedia('(max-width: 780px), (pointer: coarse)').matches;
-
-        if (typeof document.startViewTransition !== 'function' || reduceMotion || isSmall) {
+        if (typeof document.startViewTransition !== 'function' || reduceMotion) {
             setTheme(goingLight);
             return;
         }
@@ -39,13 +36,12 @@
         var rect = themeToggle.getBoundingClientRect();
         var x = rect.left + rect.width / 2;
         var y = rect.top + rect.height / 2;
-        var radius = Math.hypot(
-            Math.max(x, window.innerWidth - x),
-            Math.max(y, window.innerHeight - y)
-        );
 
         busy = true;
         var animation = null;
+
+        // Colours must change at once underneath the wave, not fade on their own.
+        root.classList.add('theme-switching');
 
         // Going light: the old (dark) snapshot must sit on top and shrink away.
         if (goingLight) root.classList.add('to-light');
@@ -55,7 +51,7 @@
                 try { animation.cancel(); } catch (err) {}
                 animation = null;
             }
-            root.classList.remove('to-light');
+            root.classList.remove('to-light', 'theme-switching');
             busy = false;
         }
 
@@ -71,8 +67,14 @@
         }
 
         transition.ready.then(function () {
-            var from = 'circle(0px at ' + x + 'px ' + y + 'px)';
-            var to = 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)';
+            // On phones the snapshot also covers the area behind the address bar, so it can be
+            // taller than the viewport. Shift the origin so the wave starts exactly at the button.
+            var group = getComputedStyle(root, '::view-transition-group(root)');
+            var snapHeight = parseFloat(group.height) || window.innerHeight;
+            var cy = y + Math.max(0, snapHeight - window.innerHeight);
+            var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(cy, snapHeight - cy));
+            var from = 'circle(0px at ' + x + 'px ' + cy + 'px)';
+            var to = 'circle(' + r + 'px at ' + x + 'px ' + cy + 'px)';
 
             animation = root.animate(
                 { clipPath: goingLight ? [to, from] : [from, to] },

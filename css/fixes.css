@@ -93,3 +93,10 @@ body::after {
 @media (max-width: 780px), (pointer: coarse) {
     body::before { animation: none; }
 }
+
+/* موج تغییر تم: هنگام پخش موج هیچ چیز دیگری جابه‌جا یا محو نشود */
+::view-transition-group(root) { animation: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after { transition: none !important; }
